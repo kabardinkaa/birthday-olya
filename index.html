@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Астропрогноз Ольги Николаевны</title>
+  <meta name="description" content="Корпоративный birthday-сайт-гороскоп для Ольги Николаевны." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div class="cosmic-aurora" aria-hidden="true"></div>
+  <div class="ambient-confetti" aria-hidden="true"></div>
+
+  <div class="stars" aria-hidden="true">
+    <span style="--x:8%;--y:12%;--d:0s"></span>
+    <span style="--x:18%;--y:40%;--d:.8s"></span>
+    <span style="--x:28%;--y:18%;--d:1.3s"></span>
+    <span style="--x:41%;--y:9%;--d:.4s"></span>
+    <span style="--x:52%;--y:30%;--d:1.8s"></span>
+    <span style="--x:67%;--y:14%;--d:.2s"></span>
+    <span style="--x:80%;--y:38%;--d:1.1s"></span>
+    <span style="--x:92%;--y:18%;--d:.7s"></span>
+    <span style="--x:13%;--y:73%;--d:1.6s"></span>
+    <span style="--x:35%;--y:82%;--d:.5s"></span>
+    <span style="--x:73%;--y:78%;--d:1.4s"></span>
+    <span style="--x:88%;--y:66%;--d:.9s"></span>
+  </div>
+
+  <button class="restart-button" id="restartButton" type="button" title="Перезапустить гороскоп" onclick="return window.__restartBirthdaySite ? window.__restartBirthdaySite(event) : false;">
+    ↺ В начало
+  </button>
+
+  <header class="hero section" id="top">
+    <div class="hero__content reveal">
+      <div class="kicker">17 мая · Телец · директор службы заботы о клиентах</div>
+      <h1>Астропрогноз для Ольги Николаевны</h1>
+      <p class="hero__lead">
+        Новый личный год под знаком Тельца, клиентской заботы и решений,
+        которые появляются быстрее, чем успевает начаться паника.
+      </p>
+      <div class="hero__actions">
+        <button class="primary-button" id="openPredictionButton" type="button">
+          Открыть предсказание
+        </button>
+        <span class="tiny-note">Звёзды уже всё посчитали</span>
+      </div>
+    </div>
+
+    <div class="hero__visual reveal">
+      <div class="photo-frame photo-frame--hero">
+        <img src="./assets/hero.jpg" alt="Фото Ольги Николаевны" />
+      </div>
+      <div class="floating-badge floating-badge--one">Телец detected</div>
+      <div class="floating-badge floating-badge--two">забота: 100%</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section card-section" id="astro-card">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Профиль небесного уровня</p>
+        <h2>Космическая карточка руководителя</h2>
+        <p>Нажимайте на пункты — у каждого есть свой маленький прогноз.</p>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-photo reveal">
+          <img src="./assets/portrait.jpg" alt="Портрет Ольги Николаевны" />
+        </div>
+
+        <div class="accordion-list reveal">
+          <article class="toggle-card">
+            <div>
+              <span class="label">Знак</span>
+              <h3>Телец</h3>
+            </div>
+            <button type="button" class="toggle-button" data-toggle>Подробнее</button>
+            <p class="toggle-content" hidden>
+              Надёжность, устойчивость и способность держать курс даже когда вокруг движется рабочая вселенная.
+            </p>
+          </article>
+
+          <article class="toggle-card">
+            <div>
+              <span class="label">Стихия</span>
+              <h3>Земля</h3>
+            </div>
+            <button type="button" class="toggle-button" data-toggle>Подробнее</button>
+            <p class="toggle-content" hidden>
+              Практичность, здравый смысл и талант превращать хаос в понятный план.
+            </p>
+          </article>
+
+          <article class="toggle-card">
+            <div>
+              <span class="label">Роль во вселенной</span>
+              <h3>Директор службы заботы о клиентах</h3>
+            </div>
+            <button type="button" class="toggle-button" data-toggle>Подробнее</button>
+            <p class="toggle-content" hidden>
+              Человек, который отвечает не просто за процессы, а за ощущение заботы, качества и опоры.
+            </p>
+          </article>
+
+          <article class="toggle-card">
+            <div>
+              <span class="label">Суперсила</span>
+              <h3>Быстро видеть суть</h3>
+            </div>
+            <button type="button" class="toggle-button" data-toggle>Подробнее</button>
+            <p class="toggle-content" hidden>
+              Пока проблема ещё формулируется, решение уже начинает собираться где-то рядом.
+            </p>
+          </article>
+
+          <article class="toggle-card">
+            <div>
+              <span class="label">Пассивная способность</span>
+              <h3>Эмоциональный интеллект</h3>
+            </div>
+            <button type="button" class="toggle-button" data-toggle>Подробнее</button>
+            <p class="toggle-content" hidden>
+              Умение чувствовать людей, ситуацию и момент — особенно когда вопрос сложнее, чем казался сначала.
+            </p>
+          </article>
+
+          <article class="toggle-card">
+            <div>
+              <span class="label">Особый эффект</span>
+              <h3>Фирменный хихик</h3>
+            </div>
+            <button type="button" class="toggle-button" data-toggle>Подробнее</button>
+            <p class="toggle-content" hidden>
+              Повышает командный моральный дух минимум на один уровень.
+            </p>
+          </article>
+
+          <article class="toggle-card">
+            <div>
+              <span class="label">Талисман года</span>
+              <h3>Развитие</h3>
+            </div>
+            <button type="button" class="toggle-button" data-toggle>Подробнее</button>
+            <p class="toggle-content" hidden>
+              Новые идеи, новые знания и вечный режим “интересно, а как можно сделать лучше?”.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dashboard-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Астроаналитика</p>
+        <h2>Астро-дашборд нового личного года</h2>
+        <p>Метрики условные, но ощущаются как абсолютно точные.</p>
+      </div>
+
+      <div class="metric-grid reveal" id="metricGrid">
+        <article class="metric-card" data-counter-card>
+          <span class="metric-label">Мотивация команды</span>
+          <strong><span data-counter="100">0</span></strong>
+          <button type="button" class="tiny-button" data-toggle>Что это значит?</button>
+          <p class="toggle-content" hidden>Команда заряжена, моральный дух стабилен, движение вперёд подтверждено.</p>
+        </article>
+
+        <article class="metric-card" data-counter-card>
+          <span class="metric-label">Скорость погружения</span>
+          <strong><span data-counter="95">0</span></strong>
+          <button type="button" class="tiny-button" data-toggle>Что это значит?</button>
+          <p class="toggle-content" hidden>Вводные ещё собираются, а Ольга Николаевна уже почти поняла, где корень вопроса.</p>
+        </article>
+
+        <article class="metric-card" data-counter-card>
+          <span class="metric-label">Эмоциональный интеллект</span>
+          <strong><span data-counter="99">0</span></strong>
+          <button type="button" class="tiny-button" data-toggle>Что это значит?</button>
+          <p class="toggle-content" hidden>Работает мягко, точно и в нужный момент.</p>
+        </article>
+
+        <article class="metric-card" data-counter-card>
+          <span class="metric-label">Уровень заботы</span>
+          <strong><span data-counter="100">0</span></strong>
+          <button type="button" class="tiny-button" data-toggle>Что это значит?</button>
+          <p class="toggle-content" hidden>Клиентская забота находится в сильной астрологической позиции.</p>
+        </article>
+
+        <article class="metric-card" data-counter-card>
+          <span class="metric-label">Сильные решения</span>
+          <strong><span data-counter="98">0</span>%</strong>
+          <button type="button" class="tiny-button" data-toggle>Что это значит?</button>
+          <p class="toggle-content" hidden>Остальные 2% звёзды оставили на красивую импровизацию.</p>
+        </article>
+
+        <article class="metric-card metric-card--special">
+          <span class="metric-label">Легендарность</span>
+          <strong>растёт</strong>
+          <button type="button" class="tiny-button" data-toggle>Что это значит?</button>
+          <p class="toggle-content" hidden>Показатель невозможно зафиксировать: он постоянно увеличивается.</p>
+        </article>
+      </div>
+
+      <p class="dashboard-note reveal">
+        Дашборд подтверждает: команда заряжена, хаос локализован, сервисные планеты выстроились в красивую воронку успеха.
+      </p>
+    </section>
+
+    <section class="section horoscope-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">МАЙ 2026 — АПРЕЛЬ 2027</p>
+        <h2>Гороскоп нового личного года</h2>
+        <p>Каждый месяц можно открыть отдельно. Звёзды не против мультиселекта.</p>
+      </div>
+
+      <div class="month-grid reveal" id="monthGrid">
+        <article class="month-card">
+          <span class="month">Май</span>
+          <h3>Старт личного года</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>Май открывает новый цикл: тёплый, сильный и очень ваш.</p>
+            <p>Звёзды подтверждают: уровень заботы высокий, внутренний Телец стабилен, а команда уже готова говорить хорошие слова и делать вид, что это не было запланировано заранее.</p>
+            <p class="meme">Задача: поздравить. Статус: выполнено с душой.</p>
+          </div>
+        </article>
+
+        <article class="month-card">
+          <span class="month">Июнь</span>
+          <h3>Быстрые решения</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>В июне особенно ярко включается ваша способность быстро погружаться в проблему и видеть главное.</p>
+            <p>Там, где у других ещё “надо разобраться”, у вас уже появляется карта решения, запасной вариант и спокойное: “так, понятно”.</p>
+            <p class="meme">Вводные были на 30%, решение — на 100%.</p>
+          </div>
+        </article>
+
+        <article class="month-card">
+          <span class="month">Июль</span>
+          <h3>Лёгкость и ясность</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>Июль обещает больше лёгкости, ясных договорённостей и задач, которые внезапно приходят не только с проблемой, но и с нормальными вводными.</p>
+            <p>Редкое астрологическое явление, но звёзды верят.</p>
+            <p class="meme">Ретроградный апдейт отменён: всё согласовано с первого раза.</p>
+          </div>
+        </article>
+
+        <article class="month-card">
+          <span class="month">Август</span>
+          <h3>Устойчивость</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>Август проходит под знаком уверенности.</p>
+            <p>Даже если вокруг слегка шумит рабочая вселенная, вы сохраняете способность видеть структуру, людей и главное направление.</p>
+            <p class="meme">Созвездие Синхрона вошло в дом адекватных решений.</p>
+          </div>
+        </article>
+
+        <article class="month-card">
+          <span class="month">Сентябрь</span>
+          <h3>Развитие</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>Сентябрь включает режим роста.</p>
+            <p>Новые знания, новые идеи, новые подходы — всё, что можно изучить, улучшить и потом аккуратно применить на практике.</p>
+            <p class="meme">Ольга Николаевна просто хотела посмотреть материал, но случайно стала экспертом.</p>
+          </div>
+        </article>
+
+        <article class="month-card">
+          <span class="month">Октябрь</span>
+          <h3>Лидерство</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>В октябре особенно заметна ваша способность мотивировать людей.</p>
+            <p>Не громко, не искусственно, а так, что рядом хочется собраться, включиться и сделать нормально.</p>
+            <p class="meme">Команда была в режиме ожидания, потом пришла мотивация.</p>
+          </div>
+        </article>
+
+        <article class="month-card">
+          <span class="month">Ноябрь</span>
+          <h3>Эмоциональный интеллект</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>Ноябрь усиливает вашу редкую способность чувствовать ситуацию, людей и момент.</p>
+            <p>Сложные вопросы становятся мягче, разговоры — точнее, а решения — человечнее.</p>
+            <p class="meme">Эмоциональный интеллект: уровень “поняла без длинного брифа”.</p>
+          </div>
+        </article>
+
+        <article class="month-card">
+          <span class="month">Декабрь</span>
+          <h3>Тепло и команда</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>Декабрь обещает больше тёплых моментов, командных побед и ощущения, что всё было не зря.</p>
+            <p>Хороший месяц, чтобы замечать не только задачи, но и людей рядом.</p>
+            <p class="meme">Год закрывается, забота остаётся.</p>
+          </div>
+        </article>
+
+        <article class="month-card">
+          <span class="month">Январь</span>
+          <h3>Новый ритм</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>Январь мягко включает новый темп.</p>
+            <p>Без лишней суеты, но с ощущением, что впереди много интересного, важного и точно посильного.</p>
+            <p class="meme">Новый год загрузился. Настройки руководителя сохранены.</p>
+          </div>
+        </article>
+
+        <article class="month-card">
+          <span class="month">Февраль</span>
+          <h3>Точность</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>В феврале особенно хорошо работает ваша способность отделять главное от шума.</p>
+            <p>Звёзды советуют доверять опыту: он снова приведёт к правильному решению.</p>
+            <p class="meme">Шум убрали, смысл нашли, решение завернули красиво.</p>
+          </div>
+        </article>
+
+        <article class="month-card">
+          <span class="month">Март</span>
+          <h3>Идеи</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>Март приносит свежие мысли, новые возможности и ощущение движения вперёд.</p>
+            <p>Отличный период для идей, которые сначала звучат смело, а потом становятся планом.</p>
+            <p class="meme">Идея пришла просто посмотреть. Осталась в roadmap.</p>
+          </div>
+        </article>
+
+        <article class="month-card">
+          <span class="month">Апрель</span>
+          <h3>Завершение цикла</h3>
+          <button type="button" class="secondary-button" data-toggle>Открыть прогноз</button>
+          <div class="toggle-content" hidden>
+            <p>Апрель собирает итоги личного года и показывает главное: силы стало больше, опыта — больше, уважения — тоже.</p>
+            <p>А дальше начинается новый виток, где всё снова получится, потому что иначе звёзды даже не рассматривают.</p>
+            <p class="meme">Цикл завершён. Следующий сезон уже в проде.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section predictions-section orbit-section" id="orbitSection">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Корпоративная астрология</p>
+        <h2>Что звёзды обещают Ольге Николаевне</h2>
+        <p>Кликайте по орбитам — каждая планета раскрывает свой прогноз.</p>
+      </div>
+
+      <div class="orbit-layout reveal" aria-label="Созвездие обещаний">
+        <div class="orbit-map" aria-hidden="false">
+          <div class="orbit-ring orbit-ring--one"></div>
+          <div class="orbit-ring orbit-ring--two"></div>
+          <div class="orbit-ring orbit-ring--three"></div>
+          <div class="orbit-cosmos-decoration orbit-moon" aria-hidden="true"></div>
+          <div class="orbit-cosmos-decoration orbit-star orbit-star--one" aria-hidden="true"></div>
+          <div class="orbit-cosmos-decoration orbit-star orbit-star--two" aria-hidden="true"></div>
+          <div class="orbit-cosmos-decoration orbit-comet" aria-hidden="true"></div>
+          <div class="orbit-core orbit-earth" aria-label="Планета Земля"></div>
+          <div class="orbit-rocket" id="orbitRocket" aria-hidden="true">🚀</div>
+
+          <button type="button" class="orbit-node orbit-node--planet is-active" data-orbit-index="0" style="--angle: -92deg; --radius: 214px">
+            <span class="orbit-dot"></span>
+            <span>Планета года</span>
+          </button>
+          <button type="button" class="orbit-node orbit-node--number" data-orbit-index="1" style="--angle: -28deg; --radius: 242px">
+            <span class="orbit-dot"></span>
+            <span>Счастливое число</span>
+          </button>
+          <button type="button" class="orbit-node orbit-node--risk" data-orbit-index="2" style="--angle: 34deg; --radius: 224px">
+            <span class="orbit-dot"></span>
+            <span>Ретроградный риск</span>
+          </button>
+          <button type="button" class="orbit-node orbit-node--talisman" data-orbit-index="3" style="--angle: 92deg; --radius: 206px">
+            <span class="orbit-dot"></span>
+            <span>Талисман года</span>
+          </button>
+          <button type="button" class="orbit-node orbit-node--power" data-orbit-index="4" style="--angle: 154deg; --radius: 238px">
+            <span class="orbit-dot"></span>
+            <span>Суперсила года</span>
+          </button>
+          <button type="button" class="orbit-node orbit-node--team" data-orbit-index="5" style="--angle: 214deg; --radius: 218px">
+            <span class="orbit-dot"></span>
+            <span>Прогноз команды</span>
+          </button>
+        </div>
+
+        <article class="orbit-info" id="orbitInfo" aria-live="polite">
+          <p class="orbit-info__label">Активная орбита</p>
+          <h3 id="orbitTitle">Планета года</h3>
+          <p id="orbitText">Планета года — Забота. Она отвечает за людей, спокойствие и способность делать сервис не просто процессом, а нормальным человеческим опытом.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section team-section">
+      <div class="team-card reveal">
+        <div>
+          <p class="eyebrow">Команда рядом</p>
+          <h2>Зона устойчивого командного вайба</h2>
+          <p>
+            Прогноз показывает: рядом будут люди, с которыми можно делать большое,
+            смеяться в правильный момент и вместе превращать сложные задачи в понятные решения.
+          </p>
+          <p class="team-hint">Листайте командные кадры — этот блок тоже кликабельный.</p>
+        </div>
+
+        <div class="team-gallery" data-team-gallery>
+          <div class="team-gallery__viewport">
+            <img class="team-gallery__image is-active" src="./assets/team-1.jpg" alt="Командное фото 1" />
+            <img class="team-gallery__image" src="./assets/team-2.jpg" alt="Командное фото 2" />
+            <img class="team-gallery__image" src="./assets/team-3.jpg" alt="Командное фото 3" />
+            <img class="team-gallery__image" src="./assets/team-4.jpg" alt="Командное фото 4" />
+          </div>
+
+          <div class="team-gallery__controls" aria-label="Управление командными фото">
+            <button type="button" class="tiny-button" data-team-prev>← Назад</button>
+            <span class="team-gallery__counter" data-team-counter>1 / 4</span>
+            <button type="button" class="tiny-button" data-team-next>Вперёд →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section radar-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Проверка связи со вселенной</p>
+        <h2>Мемный астро-радар</h2>
+        <p>Нажмите кнопку, чтобы получить знак от корпоративной вселенной.</p>
+      </div>
+
+      <div class="radar-card radar-card--seer reveal" id="radarCard">
+        <div class="seer-scene radar-orb-scene" aria-hidden="true">
+          <div class="radar-orb crystal-ball">
+            <span class="orb-core-glow"></span>
+            <span class="orb-fog orb-fog--one"></span>
+            <span class="orb-fog orb-fog--two"></span>
+            <span class="orb-fog orb-fog--three"></span>
+            <span class="orb-particle orb-particle--one"></span>
+            <span class="orb-particle orb-particle--two"></span>
+            <span class="orb-particle orb-particle--three"></span>
+            <span class="orb-particle orb-particle--four"></span>
+          </div>
+          <div class="orb-thinking-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <p id="radarText">Знак пока не получен. Корпоративная вселенная ждёт клика.</p>
+        <div class="button-row">
+          <button class="primary-button" id="radarButton" type="button">Получить знак</button>
+          <button class="secondary-button" id="radarResetButton" type="button">Сбросить</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section future-section">
+      <div class="future-grid reveal">
+        <div class="future-photo">
+          <img src="./assets/final.jpg" alt="Финальное фото Ольги Николаевны" />
+        </div>
+
+        <div class="letter-zone">
+          <p class="eyebrow">Финальное предсказание</p>
+          <h2>Вам пришло письмо из будущего</h2>
+          <p class="letter-intro">Открыть только при полной готовности принять хороший прогноз.</p>
+
+          <div class="envelope" id="envelope" aria-hidden="true">
+            <div class="envelope__back"></div>
+            <div class="envelope__paper"></div>
+            <div class="envelope__front"></div>
+            <div class="envelope__flap"></div>
+          </div>
+
+          <div class="button-row">
+            <button class="primary-button" id="letterButton" type="button">Открыть письмо</button>
+            <button class="secondary-button" id="musicButton" type="button" hidden>Включить праздничный режим</button>
+          </div>
+
+          <article class="letter" id="letter" hidden>
+            <h3>Письмо из будущего</h3>
+            <p>Ольга Николаевна, здравствуйте.</p>
+            <p>Это сообщение из вашего нового личного года. Спешим передать: всё сложилось хорошо.</p>
+            <p>Ваша способность быстро видеть суть, поддерживать людей и находить решение даже там, где сначала виден только хаос, снова сработала безотказно.</p>
+            <p>Команда стала увереннее. Идей стало больше. Побед — тоже.</p>
+            <p>А клиентская забота, как и положено, продолжила держаться на людях, которым не всё равно.</p>
+            <p>Отдельно подтверждаем: ваш фирменный хихик всё ещё обладает терапевтическим эффектом, а внутренний Телец по-прежнему отвечает за устойчивость, силу и красивое “разберёмся”.</p>
+            <p>Пусть этот год будет тёплым, сильным, интересным и щедрым на хорошие события. Пусть рядом будут люди, с которыми спокойно, смешно и можно делать большое.</p>
+            <p><strong>С днём рождения!</strong></p>
+          </article>
+
+          <div class="party-panel" id="partyPanel" hidden>
+            <p><strong>Статус:</strong> поздравление переведено в прод</p>
+            <p><strong>Музыкальное сопровождение:</strong> легендарное</p>
+            <p><strong>Риск:</strong> невозможно не подпевать</p>
+
+            <div class="music-fallback music-fallback--main">
+              <p>Музыкальный канал открыт. Нажмите кнопку — песня запустится на Яндекс Музыке в новой вкладке.</p>
+              <a class="music-link" href="https://music.yandex.ru/album/18390836/track/92012507?utm_source=web&utm_medium=copy_link" target="_blank" rel="noopener noreferrer">
+                Открыть песню в Яндекс Музыке →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Собрано по прогнозу корпоративной вселенной · 2026</p>
+    <img src="./assets/logo-ecom-tech.png" alt="ecom.tech" />
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
